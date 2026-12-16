@@ -28,26 +28,13 @@ public class MainHook implements IXposedHookLoadPackage {
     // U(int) e g(long) = totale mostrato (64.000.000.000); T/S = spazio disponibile.
     private void hookMyFiles(XC_LoadPackage.LoadPackageParam lpparam) {
         XposedBridge.log(TAG + "myfiles hooks process=" + lpparam.processName);
-        hookAfter(lpparam, "w8.g", "U", new Class<?>[]{int.class}, new ResultFixer() {
-            @Override public Object fix(Object[] args, Object result) { return FAKE_TOTAL_128; }
-        });
+        // Solo g(long): e' la funzione che converte la somma partizione dati + system
+        // nel totale mostrato (64 GB -> 128 GB). U()/T()/S() restano quelli reali.
         hookAfter(lpparam, "w8.g", "g", new Class<?>[]{long.class}, new ResultFixer() {
             @Override public Object fix(Object[] args, Object result) {
                 long sum = (Long) args[0];
                 if (sum > 40_000_000_000L) return FAKE_TOTAL_128;
                 return result;
-            }
-        });
-        hookAfter(lpparam, "w8.g", "T", new Class<?>[]{int.class, boolean.class}, new ResultFixer() {
-            @Override public Object fix(Object[] args, Object result) {
-                long v = (Long) result;
-                return v > 0 ? (Object) (v + 64_000_000_000L) : result;
-            }
-        });
-        hookAfter(lpparam, "w8.g", "S", new Class<?>[]{int.class}, new ResultFixer() {
-            @Override public Object fix(Object[] args, Object result) {
-                long v = (Long) result;
-                return v > 0 ? (Object) (v + 64_000_000_000L) : result;
             }
         });
     }
