@@ -14,7 +14,6 @@ public class MainHook implements IXposedHookLoadPackage {
 
     private static final long GIB = 1024L * 1024L * 1024L;
     private static final long FAKE_TOTAL_128 = 128_000_000_000L; // come mostra Samsung: 128 GB (base 10)
-    private static final long DELTA_64 = 64_000_000_000L;
 
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lpparam) throws Throwable {
@@ -39,18 +38,8 @@ public class MainHook implements IXposedHookLoadPackage {
                 return result;
             }
         });
-        hookAfter(lpparam, "w8.g", "T", new Class<?>[]{int.class, boolean.class}, new ResultFixer() {
-            @Override public Object fix(Object[] args, Object result) {
-                long v = (Long) result;
-                return v > 0 ? (Object) (v + DELTA_64) : result;
-            }
-        });
-        hookAfter(lpparam, "w8.g", "S", new Class<?>[]{int.class}, new ResultFixer() {
-            @Override public Object fix(Object[] args, Object result) {
-                long v = (Long) result;
-                return v > 0 ? (Object) (v + DELTA_64) : result;
-            }
-        });
+        // NON tocchiamo T()/S() (spazio disponibile): l'usato mostrato e' calcolato dal
+        // totale reale meno il disponibile, quindi resta 17,4 GB e la percentuale 14%.
     }
 
     private void hookLool(XC_LoadPackage.LoadPackageParam lpparam) {
