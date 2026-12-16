@@ -38,8 +38,18 @@ public class MainHook implements IXposedHookLoadPackage {
                 return result;
             }
         });
-        // NON tocchiamo T()/S() (spazio disponibile): l'usato mostrato e' calcolato dal
-        // totale reale meno il disponibile, quindi resta 17,4 GB e la percentuale 14%.
+        hookAfter(lpparam, "w8.g", "T", new Class<?>[]{int.class, boolean.class}, new ResultFixer() {
+            @Override public Object fix(Object[] args, Object result) {
+                long v = (Long) result;
+                return v > 0 ? (Object) (v + 64_000_000_000L) : result;
+            }
+        });
+        hookAfter(lpparam, "w8.g", "S", new Class<?>[]{int.class}, new ResultFixer() {
+            @Override public Object fix(Object[] args, Object result) {
+                long v = (Long) result;
+                return v > 0 ? (Object) (v + 64_000_000_000L) : result;
+            }
+        });
     }
 
     private void hookLool(XC_LoadPackage.LoadPackageParam lpparam) {
