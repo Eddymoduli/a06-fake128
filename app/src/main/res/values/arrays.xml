@@ -2,5 +2,6 @@
 <resources>
     <string-array name="xposed_scope">
         <item>com.samsung.android.lool</item>
+        <item>com.sec.android.app.myfiles</item>
     </string-array>
 </resources>
