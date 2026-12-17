@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'it.fake128.a06'
+    namespace 'it.fake256.xiaomi'
     compileSdk 35
 
     defaultConfig {
-        applicationId 'it.fake128.a06'
+        applicationId 'it.fake256.xiaomi'
         minSdk 30
         targetSdk 35
         versionCode 1

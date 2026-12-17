@@ -13,5 +13,5 @@ dependencyResolutionManagement {
         maven { url = uri("https://api.xposed.info/") }
     }
 }
-rootProject.name = "fake128"
+rootProject.name = "fake256"
 include(":app")
